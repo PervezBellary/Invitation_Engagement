@@ -1,865 +1,1083 @@
 <!DOCTYPE html>
 <html lang='en'>
+
 <head>
-<meta charset='UTF-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
 
-<!-- WhatsApp & Social Media Rich Preview Meta Tags -->
-<meta property='og:title' content='✨ Tahseen & Pervez Engagement Invitation ✨'>
-<meta property='og:description' content='With hearts full of joy, we cordially invite you to celebrate the Engagement Ceremony of our beloved daughter on Saturday, 02 Jan 2027.'>
-<meta property='og:image' content='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=600'>
-<meta property='og:image:type' content='image/jpeg'>
-<meta property='og:image:width' content='600'>
-<meta property='og:image:height' content='315'>
-<meta property='og:type' content='website'>
+  <!-- WhatsApp & Social Media Rich Preview Meta Tags -->
+  <meta property='og:title' content='✨ Pervez & Tahseen Engagement Invitation ✨'>
+  <meta property='og:description'
+    content='With hearts full of joy, we cordially invite you to celebrate the Engagement Ceremony of our beloved daughter on Saturday, 02 Jan 2027.'>
+  <meta property='og:image'
+    content='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=600'>
+  <meta property='og:image:type' content='image/jpeg'>
+  <meta property='og:image:width' content='600'>
+  <meta property='og:image:height' content='315'>
+  <meta property='og:type' content='website'>
 
-<title>Tahseen & Pervez | </title>
-<link href='https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap' rel='stylesheet'>
+  <title>Pervez & Tahseen | </title>
+  <link
+    href='https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap'
+    rel='stylesheet'>
 
-<style>
-* { 
-  box-sizing: border-box; 
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  min-height: 100vh;
-  background: #050d1a;
-  font-family: 'Playfair Display', Georgia, serif;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-/* Desktop Mockup Container - Automatically full-screen on mobile */
-.phone-frame {
-  position: relative;
-  width: 360px;
-  height: 740px;
-  border: 12px solid #1a2333;
-  border-radius: 40px;
-  background: #030a16;
-  box-shadow: 0 25px 60px rgba(0,0,0,0.8);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Twinkling Stars & Moon Background Layer */
-.stars {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 50% 45%, #0b2037 0%, #030a16 100%);
-  background-size: 150% 150%;
-  animation: skyDrift 24s ease-in-out infinite alternate;
-  z-index: 1;
-  overflow: hidden;
-  pointer-events: none;
-}
-@keyframes skyDrift {
-  from { background-position: 15% 35%; }
-  to { background-position: 85% 65%; }
-}
-.ambient-particle {
-  position: absolute;
-  width: var(--size, 4px);
-  height: var(--size, 4px);
-  left: var(--x);
-  top: 110%;
-  border-radius: 50%;
-  background: rgba(190, 226, 249, .8);
-  box-shadow: 0 0 8px rgba(144, 205, 244, .55);
-  opacity: 0;
-  animation: particleRise var(--duration, 15s) linear infinite;
-  animation-delay: var(--delay, 0s);
-}
-@keyframes particleRise {
-  0% { transform: translate3d(0, 0, 0) scale(.6); opacity: 0; }
-  12% { opacity: var(--opacity, .55); }
-  82% { opacity: var(--opacity, .55); }
-  100% { transform: translate3d(var(--drift, 22px), -125vh, 0) scale(1.25); opacity: 0; }
-}
-.light-sweep {
-  position: absolute;
-  inset: -40% auto -40% -65%;
-  width: 35%;
-  transform: rotate(18deg);
-  background: linear-gradient(90deg, transparent, rgba(210, 238, 255, .055), transparent);
-  pointer-events: none;
-  animation: lightSweep 13s ease-in-out infinite;
-}
-@keyframes lightSweep {
-  0%, 55% { left: -65%; opacity: 0; }
-  62% { opacity: 1; }
-  82%, 100% { left: 135%; opacity: 0; }
-}
-.star {
-  position: absolute;
-  background: #fff;
-  border-radius: 50%;
-  opacity: 0.8;
-  animation: twinkle 3s infinite ease-in-out;
-}
-@keyframes twinkle {
-  0%, 100% { opacity: 0.2; transform: scale(0.8); }
-  50% { opacity: 1; transform: scale(1.2); }
-}
-.moon {
-  position: absolute;
-  top: 40px;
-  right: 40px;
-  width: 45px;height: 45px;
-  border-radius: 50%;
-  box-shadow: 10px 10px 0 0 #e2f1ff;
-  opacity: 0.25;
-  z-index: 2;
-  filter: drop-shadow(0 0 12px rgba(226, 241, 255, 0.5));
-  pointer-events: none;
-}
-
-/* Full-Screen Vertical Scroll Snap container */
-.scroll-container {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow-y: scroll;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity .65s ease, visibility .65s ease;
-  scroll-snap-type: y mandatory;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  z-index: 3;
-}
-.scroll-container::-webkit-scrollbar {
-  display: none;
-}
-
-/* Individual Section Pages */
-.slide-page {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 20px 24px;
-  text-align: center;
-  color: #e2f1ff;
-}
-.slide-page > .glass-card {
-  opacity: 0;
-  transform: translateY(24px) scale(.975);
-  filter: blur(3px);
-  transition: opacity .85s ease, transform .9s cubic-bezier(.2,.7,.2,1), filter .85s ease;
-}
-.slide-page.is-visible > .glass-card {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  filter: blur(0);
-}
-.slide-page .scroll-indicator {
-  opacity: 0;
-  transform: translateY(9px);
-  transition: opacity .8s ease .25s, transform .8s ease .25s;
-}
-.slide-page.is-visible .scroll-indicator {
-  opacity: .8;
-  transform: translateY(0);
-}
-
-/* Glassmorphic Cards using Celestial styling */
-.glass-card {
-  background: rgba(9, 26, 46, 0.65);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-radius: 24px;
-  border: 1px solid rgba(144, 205, 244, 0.25);
-  padding: 25px 20px;
-  width: 100%;
-  max-width: 310px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-/* Typography & Design Vibe */
-.bismillah-arabic {
-  font-size: 20px;
-  color: #90cdf4;
-  margin-bottom: 8px;
-  font-family: 'Times New Roman', serif;
-  font-weight: bold;
-  text-shadow: 0 0 8px rgba(144, 205, 244, 0.4);
-}
-
-.bismillah {
-  font-size: 11px;
-  color: #cbd5e0;
-  letter-spacing: 1px;
-  margin-bottom: 20px;
-  font-style: italic;
-  line-height: 1.4;
-}
-
-.intro-subtitle {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 4px;
-  color: #90cdf4;
-  font-weight: 700;
-  margin-bottom: 12px;
-  text-shadow: 0 0 6px rgba(144, 205, 244, 0.3);
-}
-
-.couple-title-main {
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(32px, 9vw, 42px);
-  white-space: nowrap;
-  margin: 10px 0;
-  line-height: 1.1;
-  color: #ffffff;
-  text-shadow: 0 0 10px rgba(144, 205, 244, 0.4);
-}
-
-.parents-names {
-  font-size: 13px;
-  line-height: 1.6;
-  font-weight: 600;
-  margin-bottom: 12px;
-  color: #ffffff;
-}
-
-.invitation-quote {
-  font-size: 12px;
-  line-height: 1.6;
-  font-style: italic;
-  color: #cbd5e0;
-  margin-top: 10px;
-}
-
-.groom-bride {
-  font-family: 'Great Vibes', cursive;
-  font-size: 40px;
-  margin: 3px 0;
-  color: #ffffff;
-  text-shadow: 0 0 10px rgba(144, 205, 244, 0.45);
-}
-
-.ampersand {
-  font-size: 18px;
-  margin: 3px 0;
-  font-style: italic;
-  color: #90cdf4;
-}
-
-.ceremony-title {
-  font-size: 18px;
-  letter-spacing: 2px;
-  font-weight: bold;
-  margin-bottom: 12px;
-  text-transform: uppercase;
-  color: #90cdf4;
-  text-shadow: 0 0 8px rgba(144, 205, 244, 0.3);
-}
-
-.date-badge {
-  border: 1px solid rgba(144, 205, 244, 0.4);
-  padding: 8px 20px;
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  margin: 15px 0;
-  border-radius: 30px;
-  background: rgba(144, 205, 244, 0.08);
-  color: #ffffff;
-}
-
-.address-box {
-  font-size: 11px;
-  line-height: 1.5;
-  margin-top: 15px;
-  font-weight: 600;
-  color: #cbd5e0;
-}
-
-.map-link {
-  color: #90cdf4;
-  text-decoration: none;
-  border-bottom: 1.5px solid currentColor;
-  font-weight: bold;
-  display: inline-block;
-  margin-top: 8px;
-  padding-bottom: 2px;
-}
-.map-link:hover {
-  color: #ffffff;
-}
-
-/* Small front-page music prompt: a visual cue to tap and start the recording */
-.music-hint {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  margin-top: 11px;
-  padding: 7px 12px;
-  border: 1px solid rgba(144, 205, 244, 0.42);
-  border-radius: 24px;
-  background: rgba(9, 26, 46, 0.72);
-  color: #d9efff;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  box-shadow: 0 0 14px rgba(144, 205, 244, 0.12);
-  animation: musicHintGlow 2.2s ease-in-out infinite;
-}
-.music-hint-icon {
-  font-family: Georgia, serif;
-  font-size: 16px;
-  line-height: 1;
-  color: #90cdf4;
-}
-@keyframes musicHintGlow {
-  0%, 100% { box-shadow: 0 0 8px rgba(144, 205, 244, 0.10); }
-  50% { box-shadow: 0 0 17px rgba(144, 205, 244, 0.32); }
-}
-
-/* Scroll indicator positioned immediately below the info box */
-.scroll-indicator {
-  margin-top: 15px;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-weight: bold;
-  opacity: 0.8;
-  animation: bounce 2s infinite;
-  color: #90cdf4;
-  z-index: 5;
-}
-
-@keyframes bounce {
-  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-  40% { transform: translateY(-6px); }
-  60% { transform: translateY(-3px); }
-}
-
-
-/* Royal navy and ice-blue envelope opening experience */
-.envelope-intro {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  width: 100vw;
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 28px 20px;
-  overflow: hidden;
-  text-align: center;
-  color: #eaf6ff;
-  background:
-    radial-gradient(ellipse at 50% 42%, rgba(42, 91, 132, .42) 0%, rgba(7, 22, 41, .96) 52%, #020814 100%);
-  background-size: 160% 160%;
-  animation: introGlow 20s ease-in-out infinite alternate;
-  transition: opacity .85s ease, visibility .85s ease;
-}
-@keyframes introGlow {
-  from { background-position: 10% 35%; }
-  to { background-position: 90% 65%; }
-}
-.envelope-intro::before,
-.envelope-intro::after {
-  content: '';
-  position: absolute;
-  inset: 13px;
-  border: 1px solid rgba(160, 211, 246, .22);
-  pointer-events: none;
-}
-.envelope-intro::after {
-  inset: 19px;
-  border-color: rgba(160, 211, 246, .10);
-}
-.intro-stars {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: .55;
-  animation: introStarFloat 22s ease-in-out infinite alternate;
-  background-image:
-    radial-gradient(1px 1px at 12% 18%, #fff 99%, transparent),
-    radial-gradient(1.5px 1.5px at 82% 22%, #c8eaff 99%, transparent),
-    radial-gradient(1px 1px at 22% 72%, #fff 99%, transparent),
-    radial-gradient(1px 1px at 88% 78%, #fff 99%, transparent),
-    radial-gradient(1px 1px at 68% 12%, #c8eaff 99%, transparent),
-    radial-gradient(1px 1px at 38% 86%, #fff 99%, transparent);
-}
-@keyframes introStarFloat {
-  from { transform: translate3d(-5px, 4px, 0); opacity: .35; }
-  to { transform: translate3d(6px, -7px, 0); opacity: .75; }
-}
-.envelope-kicker {
-  position: relative;
-  z-index: 1;
-  margin-bottom: 30px;
-  color: #a9d9f7;
-  font-size: 9px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-.envelope-stage {
-  position: relative;
-  z-index: 1;
-  width: min(270px, 82vw);
-  height: 190px;
-  display: grid;
-  place-items: center;
-  perspective: 1000px;
-}
-.envelope-glow {
-  position: absolute;
-  width: 245px;
-  height: 145px;
-  border-radius: 50%;
-  background: rgba(112, 190, 239, .20);
-  filter: blur(28px);
-  transition: opacity .7s ease, transform .7s ease;
-  animation: envelopeGlow 3.6s ease-in-out infinite alternate;
-}
-@keyframes envelopeGlow {
-  from { opacity: .55; transform: scale(.92); }
-  to { opacity: 1; transform: scale(1.12); }
-}
-.royal-envelope {
-  position: relative;
-  width: min(250px, 76vw);
-  height: 158px;
-  padding: 0;
-  border: 1px solid rgba(189, 226, 250, .75);
-  border-radius: 5px;
-  background: linear-gradient(145deg, #244c70, #0b2340 55%, #07182e);
-  box-shadow: 0 18px 42px rgba(0,0,0,.55), inset 0 0 24px rgba(168, 216, 247, .12), 0 0 25px rgba(111, 188, 239, .15);
-  cursor: pointer;
-  transform-style: preserve-3d;
-  -webkit-tap-highlight-color: transparent;
-  animation: envelopeFloat 4s ease-in-out infinite;
-  transition: transform .95s cubic-bezier(.2,.75,.2,1), box-shadow .5s ease;
-}
-@keyframes envelopeFloat {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -7px; }
-}
-.royal-envelope:not(:disabled):hover {
-  box-shadow: 0 23px 48px rgba(0,0,0,.58), inset 0 0 28px rgba(168,216,247,.17), 0 0 34px rgba(111,188,239,.25);
-}
-.royal-envelope::before {
-  content: '';
-  position: absolute;
-  inset: 9px;
-  border: 1px solid rgba(190, 226, 249, .28);
-  pointer-events: none;
-}
-.envelope-pocket {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  background: linear-gradient(145deg, transparent 49.5%, rgba(117, 174, 211, .40) 50%, transparent 50.7%),
-              linear-gradient(215deg, transparent 49.5%, rgba(117, 174, 211, .32) 50%, transparent 50.7%),
-              linear-gradient(0deg, #0a2039 0%, #173b5d 100%);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-  border-radius: 0 0 4px 4px;
-}
-.envelope-flap {
-  position: absolute;
-  z-index: 4;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(160deg, #47789d, #153a5d 68%, #0c2948);
-  clip-path: polygon(0 0, 100% 0, 50% 57%);
-  transform-origin: top center;
-  transition: transform .95s cubic-bezier(.2,.75,.2,1), z-index .1s .45s;
-  backface-visibility: hidden;
-}
-.envelope-letter {
-  position: absolute;
-  z-index: 2;
-  left: 9%;
-  top: 10px;
-  width: 82%;
-  height: 132px;
-  padding: 15px 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  color: #173653;
-  background: linear-gradient(145deg, #f5fbff, #c9e4f6);
-  border: 1px solid #9ec8e4;
-  box-shadow: 0 2px 9px rgba(0,0,0,.2);
-  transition: transform 1s .25s cubic-bezier(.2,.75,.2,1);
-}
-.letter-arabic { font-family: 'Times New Roman', serif; font-size: 13px; color: #315f82; }
-.letter-small { font-size: 7px; letter-spacing: 2px; }
-.letter-names { font-family: 'Great Vibes', cursive; font-size: 25px; color: #102d4b; }
-.letter-names i { font-size: 17px; color: #5b8eaf; }
-.wax-seal {
-  position: absolute;
-  z-index: 6;
-  left: 50%;
-  top: 52%;
-  width: 43px;
-  height: 43px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1px;
-  border: 2px solid #b8dff7;
-  border-radius: 50%;
-  color: #e8f6ff;
-  background: radial-gradient(circle at 35% 28%, #6e9fbe, #173d60 72%);
-  box-shadow: 0 3px 9px rgba(0,0,0,.35), inset 0 0 0 3px rgba(214,239,255,.12);
-  font: 700 10px Georgia, serif;
-  transform: translate(-50%, -50%);
-  transition: opacity .35s ease, transform .45s ease;
-}
-.wax-seal span { font-size: 8px; }
-.envelope-names {
-  position: relative;
-  z-index: 1;
-  margin-top: 20px;
-  font-family: 'Great Vibes', cursive;
-  font-size: 38px;
-  color: #f3f9ff;
-  text-shadow: 0 0 14px rgba(144,205,244,.4);
-}
-.envelope-names span { color: #90cdf4; font-size: 25px; }
-.envelope-event {
-  position: relative;
-  z-index: 1;
-  margin-top: 2px;
-  color: #a9d9f7;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-.envelope-instruction {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 30px;
-  color: #e5f4ff;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  animation: invitationPulse 2s ease-in-out infinite;
-}
-.tap-ring {
-  width: 23px;
-  height: 23px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(165,218,250,.7);
-  border-radius: 50%;
-  color: #a9d9f7;
-}
-.envelope-date {
-  position: relative;
-  z-index: 1;
-  margin-top: 23px;
-  color: rgba(201,229,247,.68);
-  font-size: 8px;
-  letter-spacing: 2px;
-}
-@keyframes invitationPulse {
-  0%, 100% { opacity: .7; transform: translateY(0); }
-  50% { opacity: 1; transform: translateY(-3px); }
-}
-/* Envelope opens on the same tap that starts the audio. */
-.envelope-intro.opening .royal-envelope {
-  animation: envelopeOpenLift .9s ease forwards;
-}
-@keyframes envelopeOpenLift {
-  0% { transform: scale(1); }
-  55% { transform: scale(1.055); }
-  100% { transform: scale(1.02); }
-}
-.envelope-intro.opening .envelope-flap {
-  transform: rotateX(180deg);
-  z-index: 1;
-}
-.envelope-intro.opening .envelope-letter {
-  transform: translateY(-105px);
-}
-.envelope-intro.opening .wax-seal {
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(.55);
-}
-.envelope-intro.opening .envelope-glow {
-  opacity: .9;
-  transform: scale(1.55);
-}
-.envelope-intro.opening .envelope-stage::after {
-  content: '✦';
-  position: absolute;
-  z-index: 8;
-  color: #d8efff;
-  font-size: 24px;
-  text-shadow: 0 0 16px rgba(144,205,244,.9);
-  animation: sealSpark 1s ease-out forwards;
-}
-@keyframes sealSpark {
-  from { opacity: 0; transform: scale(.3) rotate(-35deg); }
-  45% { opacity: 1; }
-  to { opacity: 0; transform: scale(2.2) rotate(45deg); }
-}
-.envelope-intro.dismissed {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-.scroll-container.invitation-revealed {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-.royal-envelope:focus-visible {
-  outline: 2px solid #d8efff;
-  outline-offset: 6px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
-  }
-  .slide-page > .glass-card { opacity: 1; transform: none; filter: none; }
-}
-
-/* MOBILE FULL-SCREEN CONFIGURATION */
-@media (max-width: 450px) { 
-  body {
-    padding: 0;
-  }
-  .phone-frame {
-    width: 100vw;
-    height: 100vh;
-    border: none;
-    border-radius: 0;
-  }
-}
-</style>
-</head>
-<body>
-
-<audio id='bgMusic' loop preload='metadata'>
-  <source src='./song.mp3' type='audio/mpeg'>
-  Your browser does not support audio playback.
-</audio>
-
-<div class='phone-frame'>
-  <!-- Deep-space background and Moon inside the phone mockup -->
-  <div class='stars' id='starField'><div class='light-sweep'></div></div>
-  <div class='moon'></div>
-
-  <!-- First-screen royal envelope. The same tap opens the invitation and starts its music. -->
-  <div class='envelope-intro' id='envelopeIntro'>
-    <div class='intro-stars' aria-hidden='true'></div>
-    <div class='envelope-kicker'>A special invitation for you</div>
-    <div class='envelope-stage'>
-      <div class='envelope-glow'></div>
-      <button class='royal-envelope' id='openEnvelope' type='button' aria-label='Open Tahseen and Pervez engagement invitation and play music'>
-        <span class='envelope-letter'>
-          <span class='letter-arabic'>بِسْمِ اللَّهِ</span>
-          <span class='letter-small'>YOU ARE INVITED</span>
-          <span class='letter-names'>Tahseen <i>&amp;</i> Pervez</span>
-        </span>
-        <span class='envelope-pocket'></span>
-        <span class='envelope-flap'></span>
-        <span class='wax-seal' aria-hidden='true'>T<span>&amp;</span>P</span>
-      </button>
-    </div>
-    <div class='envelope-names'>Tahseen <span>&amp;</span> Pervez</div>
-    <div class='envelope-event'></div>
-    <div class='envelope-instruction'><span class='tap-ring'>✦</span> Tap the envelope to open</div>
-    <div class='envelope-date'></div>
-  </div>
-
-  <div class='scroll-container' id='mainScroll'>
-    <!-- Page 0: Bismillah & Intro -->
-    <div class='slide-page' id='page0'>
-      <div class='glass-card'>
-        <div class='bismillah-arabic'>بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
-        <div class='bismillah'>In the name of Allah,<br>the most Gracious, most Merciful</div>
-        <div class='intro-subtitle'>The Invitation</div>
-        <div style='font-size: 11px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 4px; color: #cbd5e0;'>We Are Getting Engaged</div>
-        <div class='couple-title-main'>Tahseen &amp; Pervez</div>
-
-        <div class='invitation-quote' style='font-size: 11px; margin-top: 15px;'>
-          <span style='display: block; font-style: normal; margin-bottom: 6px; font-weight: bold; color: #90cdf4;'>وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا...</span>
-          "And among His signs is that He created for you in pairs, that you may dwell in tranquility..."
-          <br><strong style='font-size: 9px; opacity: 0.8;'>— Surah Ar-Rum [30:21]</strong>
-        </div>
-      </div>
-      <div class='scroll-indicator'>↓ Swipe Up </div>
-    </div>
-
-    <!-- Page 1: Blessings & Announcement -->
-    <div class='slide-page' id='page1'>
-      <div class='glass-card'>
-        <div class='intro-subtitle'>With Blessings From</div>
-        <div class='parents-names'>
-          Mr. &amp; Mrs. IQBAL AHMED ZERDI<br>&amp; SHAISTA BANU ZERDI
-          <br><br>
-          Mr. &amp; Mrs. MOHAMMED HUSSAIN BELLARY <br>&amp; RIZWANA BANU BELLARY
-        </div>
-        <div class='invitation-quote' style='margin-top: 15px; font-size: 13px;'>
-          "With hearts full of joy and gratitude, we cordially invite you to celebrate the Engagement Ceremony of our beloved Daughter &amp; Son."
-        </div>
-      </div>
-      <div class='scroll-indicator'>↓ Scroll Up</div>
-    </div>
-
-    <!-- Page 2: Bride & Groom Families -->
-    <div class='slide-page' id='page2'>
-      <div class='glass-card'>
-        <div class='intro-subtitle'>Engagement of</div>
-
-        <div class='groom-bride'>Tahseen</div>
-        <div style='font-size: 11px; font-style: italic; margin-bottom: 10px; opacity: 0.9; color: #cbd5e0;'>Daughter of Iqbal Ahmed Z &amp; Shaista Banu Z</div>
-
-        <div class='ampersand'>&amp;</div>
-
-        <div class='groom-bride'>Pervez</div>
-        <div style='font-size: 11px; font-style: italic; margin-bottom: 15px; opacity: 0.9; color: #cbd5e0;'>Son of Mohammed Hussain B &amp; Rizwana Banu B</div>
-
-        <div style='border-top: 1px solid rgba(144,205,244,0.2); padding-top: 10px; width: 100%; font-size: 11px; font-style: italic; color: #90cdf4;'>
-          Please join us as we start our beautiful journey of togetherness!
-        </div>
-      </div>
-      <div class='scroll-indicator'>↓ Details Next For Venue</div>
-    </div>
-
-    <!-- Page 3: Venue, Maps & RSVP -->
-    <div class='slide-page' id='page3'>
-      <div class='glass-card'>
-        <div class='ceremony-title'>Ceremony Details</div>
-        <div class='date-badge'>Saturday, 02 Jan 2027</div>
-        <div style='font-size: 13px; font-weight: bold; letter-spacing: 1px;'>1:00 PM ONWARDS</div>
-
-        <div class='address-box'>
-          <strong>VENUE:</strong><br>
-          Gulshan Hall, Shri nagar, National Highway 67, Hubli - Karwar Rd, Heggeri Colony, Old Hubli, Hubballi, Karnataka 580024
-          <br>
-          <a href='https://www.google.com/maps/search/?api=1&query=Gulshan+Hall,+Shri+nagar,+National+Highway+67,+Hubli+-+Karwar+Rd' target='_blank' class='map-link'>
-            Navigate via Google Maps 📍
-          </a>
-        </div>
-
-        <div style='margin-top: 15px; border-top: 1px solid rgba(144,205,244,0.25); padding-top: 10px; width: 100%;'>
-          <div style='font-size: 11px; font-weight: bold; color: #ffffff;'>We look forward to your presence &amp; blessings!</div>
-          <div style='font-size: 9px; margin-top: 4px; font-style: italic; color: #cbd5e0;'>With Best Compliments From ZERDI's Family</div>
-        </div>
-      </div>
-      <div class='scroll-indicator'>↑ Thank you</div>
-    </div>
-  </div>
-</div>
-
-<script>
-// Soft celestial motion in the original navy and ice-blue colour palette.
-const starField = document.getElementById('starField');
-if (starField) {
-  for (let i = 0; i < 48; i++) {
-    const star = document.createElement('div');
-    star.className = 'star';
-    star.style.width = (Math.random() * 2 + 1) + 'px';
-    star.style.height = star.style.width;
-    star.style.left = Math.random() * 100 + '%';
-    star.style.top = Math.random() * 100 + '%';
-    star.style.animationDelay = Math.random() * 4 + 's';
-    star.style.animationDuration = (2.4 + Math.random() * 3.5) + 's';
-    starField.appendChild(star);
-  }
-
-  for (let i = 0; i < 13; i++) {
-    const particle = document.createElement('span');
-    particle.className = 'ambient-particle';
-    particle.style.setProperty('--size', (2 + Math.random() * 3) + 'px');
-    particle.style.setProperty('--x', Math.random() * 100 + '%');
-    particle.style.setProperty('--duration', (13 + Math.random() * 14) + 's');
-    particle.style.setProperty('--delay', (-Math.random() * 24) + 's');
-    particle.style.setProperty('--drift', (-35 + Math.random() * 70) + 'px');
-    particle.style.setProperty('--opacity', (.25 + Math.random() * .4).toFixed(2));
-    starField.appendChild(particle);
-  }
-}
-
-// Reveal each invitation card gently as its page enters view.
-const pages = document.querySelectorAll('.slide-page');
-if ('IntersectionObserver' in window) {
-  const pageObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) entry.target.classList.add('is-visible');
-    });
-  }, { root: document.getElementById('mainScroll'), threshold: 0.45 });
-  pages.forEach((page) => pageObserver.observe(page));
-} else {
-  pages.forEach((page) => page.classList.add('is-visible'));
-}
-
-const audio = document.getElementById('bgMusic');
-const envelopeIntro = document.getElementById('envelopeIntro');
-const openEnvelope = document.getElementById('openEnvelope');
-
-// The envelope tap is the guest's direct interaction: start the recording
-// immediately, then play the envelope-opening animation and reveal the invite.
-if (openEnvelope && envelopeIntro) {
-  let invitationOpened = false;
-
-  openEnvelope.addEventListener('click', () => {
-    if (invitationOpened) return;
-    invitationOpened = true;
-
-    // Call play directly inside the click handler to satisfy mobile autoplay rules.
-    if (audio) {
-      audio.play().catch((error) => {
-        console.info('The browser could not start the invitation recording yet.', error);
-      });
+  <style>
+    * {
+      box-sizing: border-box;
     }
 
-    envelopeIntro.classList.add('opening');
-    openEnvelope.disabled = true;
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: #050d1a;
+      font-family: 'Playfair Display', Georgia, serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
 
-    window.setTimeout(() => {
-      const mainScroll = document.getElementById('mainScroll');
-      if (mainScroll) {
-        mainScroll.scrollTop = 0;
-        mainScroll.classList.add('invitation-revealed');
+    /* Desktop Mockup Container - Automatically full-screen on mobile */
+    .phone-frame {
+      position: relative;
+      width: 360px;
+      height: 740px;
+      border: 12px solid #1a2333;
+      border-radius: 40px;
+      background: #030a16;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Twinkling Stars & Moon Background Layer */
+    .stars {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, #0b2037 0%, #030a16 100%);
+      background-size: 150% 150%;
+      animation: skyDrift 24s ease-in-out infinite alternate;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes skyDrift {
+      from {
+        background-position: 15% 35%;
       }
-      envelopeIntro.classList.add('dismissed');
-    }, 1450);
-  });
-}
-</script>
+
+      to {
+        background-position: 85% 65%;
+      }
+    }
+
+    .ambient-particle {
+      position: absolute;
+      width: var(--size, 4px);
+      height: var(--size, 4px);
+      left: var(--x);
+      top: 110%;
+      border-radius: 50%;
+      background: rgba(190, 226, 249, .8);
+      box-shadow: 0 0 8px rgba(144, 205, 244, .55);
+      opacity: 0;
+      animation: particleRise var(--duration, 15s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes particleRise {
+      0% {
+        transform: translate3d(0, 0, 0) scale(.6);
+        opacity: 0;
+      }
+
+      12% {
+        opacity: var(--opacity, .55);
+      }
+
+      82% {
+        opacity: var(--opacity, .55);
+      }
+
+      100% {
+        transform: translate3d(var(--drift, 22px), -125vh, 0) scale(1.25);
+        opacity: 0;
+      }
+    }
+
+    .light-sweep {
+      position: absolute;
+      inset: -40% auto -40% -65%;
+      width: 35%;
+      transform: rotate(18deg);
+      background: linear-gradient(90deg, transparent, rgba(210, 238, 255, .055), transparent);
+      pointer-events: none;
+      animation: lightSweep 13s ease-in-out infinite;
+    }
+
+    @keyframes lightSweep {
+
+      0%,
+      55% {
+        left: -65%;
+        opacity: 0;
+      }
+
+      62% {
+        opacity: 1;
+      }
+
+      82%,
+      100% {
+        left: 135%;
+        opacity: 0;
+      }
+    }
+
+    .star {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+
+      0%,
+      100% {
+        opacity: 0.2;
+        transform: scale(0.8);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.2);
+      }
+    }
+
+    .moon {
+      position: absolute;
+      top: 40px;
+      right: 40px;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      box-shadow: 10px 10px 0 0 #e2f1ff;
+      opacity: 0.25;
+      z-index: 2;
+      filter: drop-shadow(0 0 12px rgba(226, 241, 255, 0.5));
+      pointer-events: none;
+    }
+
+    /* Full-Screen Vertical Scroll Snap container */
+    .scroll-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow-y: scroll;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .65s ease, visibility .65s ease;
+      scroll-snap-type: y mandatory;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      z-index: 3;
+    }
+
+    .scroll-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Individual Section Pages */
+    .slide-page {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 24px;
+      text-align: center;
+      color: #e2f1ff;
+    }
+
+    .slide-page>.glass-card {
+      opacity: 0;
+      transform: translateY(24px) scale(.975);
+      filter: blur(3px);
+      transition: opacity .85s ease, transform .9s cubic-bezier(.2, .7, .2, 1), filter .85s ease;
+    }
+
+    .slide-page.is-visible>.glass-card {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .slide-page .scroll-indicator {
+      opacity: 0;
+      transform: translateY(9px);
+      transition: opacity .8s ease .25s, transform .8s ease .25s;
+    }
+
+    .slide-page.is-visible .scroll-indicator {
+      opacity: .8;
+      transform: translateY(0);
+    }
+
+    /* Glassmorphic Cards using Celestial styling */
+    .glass-card {
+      background: rgba(9, 26, 46, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 24px;
+      border: 1px solid rgba(144, 205, 244, 0.25);
+      padding: 25px 20px;
+      width: 100%;
+      max-width: 310px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Typography & Design Vibe */
+    .bismillah-arabic {
+      font-size: 20px;
+      color: #90cdf4;
+      margin-bottom: 8px;
+      font-family: 'Times New Roman', serif;
+      font-weight: bold;
+      text-shadow: 0 0 8px rgba(144, 205, 244, 0.4);
+    }
+
+    .bismillah {
+      font-size: 11px;
+      color: #cbd5e0;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      font-style: italic;
+      line-height: 1.4;
+    }
+
+    .intro-subtitle {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: #90cdf4;
+      font-weight: 700;
+      margin-bottom: 12px;
+      text-shadow: 0 0 6px rgba(144, 205, 244, 0.3);
+    }
+
+    .couple-title-main {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(32px, 9vw, 42px);
+      white-space: nowrap;
+      margin: 10px 0;
+      line-height: 1.1;
+      color: #ffffff;
+      text-shadow: 0 0 10px rgba(144, 205, 244, 0.4);
+    }
+
+    .parents-names {
+      font-size: 13px;
+      line-height: 1.6;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .invitation-quote {
+      font-size: 12px;
+      line-height: 1.6;
+      font-style: italic;
+      color: #cbd5e0;
+      margin-top: 10px;
+    }
+
+    .groom-bride {
+      font-family: 'Great Vibes', cursive;
+      font-size: 40px;
+      margin: 3px 0;
+      color: #ffffff;
+      text-shadow: 0 0 10px rgba(144, 205, 244, 0.45);
+    }
+
+    .ampersand {
+      font-size: 18px;
+      margin: 3px 0;
+      font-style: italic;
+      color: #90cdf4;
+    }
+
+    .ceremony-title {
+      font-size: 18px;
+      letter-spacing: 2px;
+      font-weight: bold;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      color: #90cdf4;
+      text-shadow: 0 0 8px rgba(144, 205, 244, 0.3);
+    }
+
+    .date-badge {
+      border: 1px solid rgba(144, 205, 244, 0.4);
+      padding: 8px 20px;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin: 15px 0;
+      border-radius: 30px;
+      background: rgba(144, 205, 244, 0.08);
+      color: #ffffff;
+    }
+
+    .address-box {
+      font-size: 11px;
+      line-height: 1.5;
+      margin-top: 15px;
+      font-weight: 600;
+      color: #cbd5e0;
+    }
+
+    .map-link {
+      color: #90cdf4;
+      text-decoration: none;
+      border-bottom: 1.5px solid currentColor;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 8px;
+      padding-bottom: 2px;
+    }
+
+    .map-link:hover {
+      color: #ffffff;
+    }
+
+    /* Small front-page music prompt: a visual cue to tap and start the recording */
+    .music-hint {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 11px;
+      padding: 7px 12px;
+      border: 1px solid rgba(144, 205, 244, 0.42);
+      border-radius: 24px;
+      background: rgba(9, 26, 46, 0.72);
+      color: #d9efff;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      box-shadow: 0 0 14px rgba(144, 205, 244, 0.12);
+      animation: musicHintGlow 2.2s ease-in-out infinite;
+    }
+
+    .music-hint-icon {
+      font-family: Georgia, serif;
+      font-size: 16px;
+      line-height: 1;
+      color: #90cdf4;
+    }
+
+    @keyframes musicHintGlow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 8px rgba(144, 205, 244, 0.10);
+      }
+
+      50% {
+        box-shadow: 0 0 17px rgba(144, 205, 244, 0.32);
+      }
+    }
+
+    /* Scroll indicator positioned immediately below the info box */
+    .scroll-indicator {
+      margin-top: 15px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: bold;
+      opacity: 0.8;
+      animation: bounce 2s infinite;
+      color: #90cdf4;
+      z-index: 5;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      20%,
+      50%,
+      80%,
+      100% {
+        transform: translateY(0);
+      }
+
+      40% {
+        transform: translateY(-6px);
+      }
+
+      60% {
+        transform: translateY(-3px);
+      }
+    }
+
+
+    /* Royal navy and ice-blue envelope opening experience */
+    .envelope-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      width: 100vw;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px;
+      overflow: hidden;
+      text-align: center;
+      color: #eaf6ff;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(42, 91, 132, .42) 0%, rgba(7, 22, 41, .96) 52%, #020814 100%);
+      background-size: 160% 160%;
+      animation: introGlow 20s ease-in-out infinite alternate;
+      transition: opacity .85s ease, visibility .85s ease;
+    }
+
+    @keyframes introGlow {
+      from {
+        background-position: 10% 35%;
+      }
+
+      to {
+        background-position: 90% 65%;
+      }
+    }
+
+    .envelope-intro::before,
+    .envelope-intro::after {
+      content: '';
+      position: absolute;
+      inset: 13px;
+      border: 1px solid rgba(160, 211, 246, .22);
+      pointer-events: none;
+    }
+
+    .envelope-intro::after {
+      inset: 19px;
+      border-color: rgba(160, 211, 246, .10);
+    }
+
+    .intro-stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .55;
+      animation: introStarFloat 22s ease-in-out infinite alternate;
+      background-image:
+        radial-gradient(1px 1px at 12% 18%, #fff 99%, transparent),
+        radial-gradient(1.5px 1.5px at 82% 22%, #c8eaff 99%, transparent),
+        radial-gradient(1px 1px at 22% 72%, #fff 99%, transparent),
+        radial-gradient(1px 1px at 88% 78%, #fff 99%, transparent),
+        radial-gradient(1px 1px at 68% 12%, #c8eaff 99%, transparent),
+        radial-gradient(1px 1px at 38% 86%, #fff 99%, transparent);
+    }
+
+    @keyframes introStarFloat {
+      from {
+        transform: translate3d(-5px, 4px, 0);
+        opacity: .35;
+      }
+
+      to {
+        transform: translate3d(6px, -7px, 0);
+        opacity: .75;
+      }
+    }
+
+    .envelope-kicker {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 30px;
+      color: #a9d9f7;
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .envelope-stage {
+      position: relative;
+      z-index: 1;
+      width: min(270px, 82vw);
+      height: 190px;
+      display: grid;
+      place-items: center;
+      perspective: 1000px;
+    }
+
+    .envelope-glow {
+      position: absolute;
+      width: 245px;
+      height: 145px;
+      border-radius: 50%;
+      background: rgba(112, 190, 239, .20);
+      filter: blur(28px);
+      transition: opacity .7s ease, transform .7s ease;
+      animation: envelopeGlow 3.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes envelopeGlow {
+      from {
+        opacity: .55;
+        transform: scale(.92);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1.12);
+      }
+    }
+
+    .royal-envelope {
+      position: relative;
+      width: min(250px, 76vw);
+      height: 158px;
+      padding: 0;
+      border: 1px solid rgba(189, 226, 250, .75);
+      border-radius: 5px;
+      background: linear-gradient(145deg, #244c70, #0b2340 55%, #07182e);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, .55), inset 0 0 24px rgba(168, 216, 247, .12), 0 0 25px rgba(111, 188, 239, .15);
+      cursor: pointer;
+      transform-style: preserve-3d;
+      -webkit-tap-highlight-color: transparent;
+      animation: envelopeFloat 4s ease-in-out infinite;
+      transition: transform .95s cubic-bezier(.2, .75, .2, 1), box-shadow .5s ease;
+    }
+
+    @keyframes envelopeFloat {
+
+      0%,
+      100% {
+        translate: 0 0;
+      }
+
+      50% {
+        translate: 0 -7px;
+      }
+    }
+
+    .royal-envelope:not(:disabled):hover {
+      box-shadow: 0 23px 48px rgba(0, 0, 0, .58), inset 0 0 28px rgba(168, 216, 247, .17), 0 0 34px rgba(111, 188, 239, .25);
+    }
+
+    .royal-envelope::before {
+      content: '';
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(190, 226, 249, .28);
+      pointer-events: none;
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: linear-gradient(145deg, transparent 49.5%, rgba(117, 174, 211, .40) 50%, transparent 50.7%),
+        linear-gradient(215deg, transparent 49.5%, rgba(117, 174, 211, .32) 50%, transparent 50.7%),
+        linear-gradient(0deg, #0a2039 0%, #173b5d 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+      border-radius: 0 0 4px 4px;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      z-index: 4;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg, #47789d, #153a5d 68%, #0c2948);
+      clip-path: polygon(0 0, 100% 0, 50% 57%);
+      transform-origin: top center;
+      transition: transform .95s cubic-bezier(.2, .75, .2, 1), z-index .1s .45s;
+      backface-visibility: hidden;
+    }
+
+    .envelope-letter {
+      position: absolute;
+      z-index: 2;
+      left: 9%;
+      top: 10px;
+      width: 82%;
+      height: 132px;
+      padding: 15px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      color: #173653;
+      background: linear-gradient(145deg, #f5fbff, #c9e4f6);
+      border: 1px solid #9ec8e4;
+      box-shadow: 0 2px 9px rgba(0, 0, 0, .2);
+      transition: transform 1s .25s cubic-bezier(.2, .75, .2, 1);
+    }
+
+    .letter-arabic {
+      font-family: 'Times New Roman', serif;
+      font-size: 13px;
+      color: #315f82;
+    }
+
+    .letter-small {
+      font-size: 7px;
+      letter-spacing: 2px;
+    }
+
+    .letter-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 25px;
+      color: #102d4b;
+    }
+
+    .letter-names i {
+      font-size: 17px;
+      color: #5b8eaf;
+    }
+
+    .wax-seal {
+      position: absolute;
+      z-index: 6;
+      left: 50%;
+      top: 52%;
+      width: 43px;
+      height: 43px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      border: 2px solid #b8dff7;
+      border-radius: 50%;
+      color: #e8f6ff;
+      background: radial-gradient(circle at 35% 28%, #6e9fbe, #173d60 72%);
+      box-shadow: 0 3px 9px rgba(0, 0, 0, .35), inset 0 0 0 3px rgba(214, 239, 255, .12);
+      font: 700 10px Georgia, serif;
+      transform: translate(-50%, -50%);
+      transition: opacity .35s ease, transform .45s ease;
+    }
+
+    .wax-seal span {
+      font-size: 8px;
+    }
+
+    .envelope-names {
+      position: relative;
+      z-index: 1;
+      margin-top: 20px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 38px;
+      color: #f3f9ff;
+      text-shadow: 0 0 14px rgba(144, 205, 244, .4);
+    }
+
+    .envelope-names span {
+      color: #90cdf4;
+      font-size: 25px;
+    }
+
+    .envelope-event {
+      position: relative;
+      z-index: 1;
+      margin-top: 2px;
+      color: #a9d9f7;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .envelope-instruction {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 30px;
+      color: #e5f4ff;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      animation: invitationPulse 2s ease-in-out infinite;
+    }
+
+    .tap-ring {
+      width: 23px;
+      height: 23px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(165, 218, 250, .7);
+      border-radius: 50%;
+      color: #a9d9f7;
+    }
+
+    .envelope-date {
+      position: relative;
+      z-index: 1;
+      margin-top: 23px;
+      color: rgba(201, 229, 247, .68);
+      font-size: 8px;
+      letter-spacing: 2px;
+    }
+
+    @keyframes invitationPulse {
+
+      0%,
+      100% {
+        opacity: .7;
+        transform: translateY(0);
+      }
+
+      50% {
+        opacity: 1;
+        transform: translateY(-3px);
+      }
+    }
+
+    /* Envelope opens on the same tap that starts the audio. */
+    .envelope-intro.opening .royal-envelope {
+      animation: envelopeOpenLift .9s ease forwards;
+    }
+
+    @keyframes envelopeOpenLift {
+      0% {
+        transform: scale(1);
+      }
+
+      55% {
+        transform: scale(1.055);
+      }
+
+      100% {
+        transform: scale(1.02);
+      }
+    }
+
+    .envelope-intro.opening .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-intro.opening .envelope-letter {
+      transform: translateY(-105px);
+    }
+
+    .envelope-intro.opening .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(.55);
+    }
+
+    .envelope-intro.opening .envelope-glow {
+      opacity: .9;
+      transform: scale(1.55);
+    }
+
+    .envelope-intro.opening .envelope-stage::after {
+      content: '✦';
+      position: absolute;
+      z-index: 8;
+      color: #d8efff;
+      font-size: 24px;
+      text-shadow: 0 0 16px rgba(144, 205, 244, .9);
+      animation: sealSpark 1s ease-out forwards;
+    }
+
+    @keyframes sealSpark {
+      from {
+        opacity: 0;
+        transform: scale(.3) rotate(-35deg);
+      }
+
+      45% {
+        opacity: 1;
+      }
+
+      to {
+        opacity: 0;
+        transform: scale(2.2) rotate(45deg);
+      }
+    }
+
+    .envelope-intro.dismissed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .scroll-container.invitation-revealed {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .royal-envelope:focus-visible {
+      outline: 2px solid #d8efff;
+      outline-offset: 6px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+
+      .slide-page>.glass-card {
+        opacity: 1;
+        transform: none;
+        filter: none;
+      }
+    }
+
+    /* MOBILE FULL-SCREEN CONFIGURATION */
+    @media (max-width: 450px) {
+      body {
+        padding: 0;
+      }
+
+      .phone-frame {
+        width: 100vw;
+        height: 100vh;
+        border: none;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <audio id='bgMusic' loop preload='metadata'>
+    <source src='./song1.mp3' type='audio/mpeg'>
+    Your browser does not support audio playback.
+  </audio>
+
+  <div class='phone-frame'>
+    <!-- Deep-space background and Moon inside the phone mockup -->
+    <div class='stars' id='starField'>
+      <div class='light-sweep'></div>
+    </div>
+    <div class='moon'></div>
+
+    <!-- First-screen royal envelope. The same tap opens the invitation and starts its music. -->
+    <div class='envelope-intro' id='envelopeIntro'>
+      <div class='intro-stars' aria-hidden='true'></div>
+      <div class='envelope-kicker'>A special invitation for you</div>
+      <div class='envelope-stage'>
+        <div class='envelope-glow'></div>
+        <button class='royal-envelope' id='openEnvelope' type='button'
+          aria-label='Open Pervez and Tahseen engagement invitation and play music'>
+          <span class='envelope-letter'>
+            <span class='letter-arabic'>بِسْمِ اللَّهِ</span>
+            <span class='letter-small'>YOU ARE INVITED</span>
+            <span class='letter-names'>Pervez <i>&amp;</i> Tahseen</span>
+          </span>
+          <span class='envelope-pocket'></span>
+          <span class='envelope-flap'></span>
+          <span class='wax-seal' aria-hidden='true'>T<span>&amp;</span>P</span>
+        </button>
+      </div>
+      <div class='envelope-names'>Pervez <span>&amp;</span> Tahseen</div>
+      <div class='envelope-event'></div>
+      <div class='envelope-instruction'><span class='tap-ring'>✦</span> Tap the envelope to open</div>
+      <div class='envelope-date'></div>
+    </div>
+
+    <div class='scroll-container' id='mainScroll'>
+      <!-- Page 0: Bismillah & Intro -->
+      <div class='slide-page' id='page0'>
+        <div class='glass-card'>
+          <div class='bismillah-arabic'>بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+          <div class='bismillah'>In the name of Allah,<br>the most Gracious, most Merciful</div>
+          <div class='intro-subtitle'>The Invitation</div>
+          <div
+            style='font-size: 11px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 4px; color: #cbd5e0;'>
+            We Are Getting Engaged</div>
+          <div class='couple-title-main'>Pervez &amp; Tahseen</div>
+
+          <div class='invitation-quote' style='font-size: 11px; margin-top: 15px;'>
+            <span
+              style='display: block; font-style: normal; margin-bottom: 6px; font-weight: bold; color: #90cdf4;'>وَمِنْ
+              آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا...</span>
+            "And among His signs is that He created for you in pairs, that you may dwell in tranquility..."
+            <br><strong style='font-size: 9px; opacity: 0.8;'>— Surah Ar-Rum [30:21]</strong>
+          </div>
+        </div>
+        <div class='scroll-indicator'>↓ Swipe Up </div>
+      </div>
+
+      <!-- Page 1: Blessings & Announcement -->
+      <div class='slide-page' id='page1'>
+        <div class='glass-card'>
+          <div class='intro-subtitle'>With Blessings From</div>
+          <div class='parents-names'>
+            <br>
+              Mr.Mohammed Hussain Bellary &amp; Mrs.Rizwana Begum Bellary
+          </div>
+          <div class='invitation-quote' style='margin-top: 15px; font-size: 13px;'>
+            "With hearts full of joy and gratitude, we cordially invite you to celebrate the Engagement Ceremony of Son."
+          </div>
+        </div>
+        <div class='scroll-indicator'>↓ Scroll Up</div>
+      </div>
+
+      <!-- Page 2: Bride & Groom Families -->
+      <div class='slide-page' id='page2'>
+        <div class='glass-card'>
+          <div class='intro-subtitle'>Engagement of</div>
+
+          <div class='groom-bride'>Pervez</div>
+          <div style='font-size: 11px; font-style: italic; margin-bottom: 10px; opacity: 0.9; color: #cbd5e0;'>S/o
+            Mr.Mohammed Hussain Bellary &amp; <br>Mrs.Rizwana Begum Bellary</div>
+
+          <div class='ampersand'>&amp;</div>
+
+          <div class='groom-bride'>Tahseen</div>
+          <div style='font-size: 11px; font-style: italic; margin-bottom: 15px; opacity: 0.9; color: #cbd5e0;'>D/o
+            Mr. Iqbal Ahmed Zerdi &amp; <br>Mrs.Shaista Banu Zerdi</div>
+
+          <div
+            style='border-top: 1px solid rgba(144,205,244,0.2); padding-top: 10px; width: 100%; font-size: 11px; font-style: italic; color: #90cdf4;'>
+            Please join us as we start our beautiful journey of togetherness!
+          </div>
+        </div>
+        <div class='scroll-indicator'>↓ Scroll Down for ceremony details</div>
+      </div>
+
+      <!-- Page 3: Venue, Maps & RSVP -->
+      <div class='slide-page' id='page3'>
+        <div class='glass-card'>
+          <div class='ceremony-title'>Ceremony Details</div>
+          <div class='date-badge'>Saturday, 02 Jan 2027</div>
+          <div style='font-size: 13px; font-weight: bold; letter-spacing: 1px;'>1:00 PM ONWARDS</div>
+
+          <div class='address-box'>
+            <strong>VENUE:</strong><br>
+            Gulshan Hall, Shri nagar, National Highway 67, Hubli - Karwar Rd, Heggeri Colony, Old Hubli, Hubballi,
+            Karnataka 580024
+            <br>
+            <a href='https://www.google.com/maps/search/?api=1&query=Gulshan+Hall,+Shri+nagar,+National+Highway+67,+Hubli+-+Karwar+Rd'
+              target='_blank' class='map-link'>
+              Get Directions 📍
+            </a>
+          </div>
+
+          <div style='margin-top: 15px; border-top: 1px solid rgba(144,205,244,0.25); padding-top: 10px; width: 100%;'>
+            <div style='font-size: 11px; font-weight: bold; color: #ffffff;'>We look forward to your presence &amp;
+              blessings</div>
+            <div style='font-size: 9px; margin-top: 4px; font-style: italic; color: #cbd5e0;'>With Best Compliments From
+              Bellary Family.</div>
+          </div>
+        </div>
+        <div class='scroll-indicator'>↑ Thank you</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Soft celestial motion in the original navy and ice-blue colour palette.
+    const starField = document.getElementById('starField');
+    if (starField) {
+      for (let i = 0; i < 48; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.width = (Math.random() * 2 + 1) + 'px';
+        star.style.height = star.style.width;
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 4 + 's';
+        star.style.animationDuration = (2.4 + Math.random() * 3.5) + 's';
+        starField.appendChild(star);
+      }
+
+      for (let i = 0; i < 13; i++) {
+        const particle = document.createElement('span');
+        particle.className = 'ambient-particle';
+        particle.style.setProperty('--size', (2 + Math.random() * 3) + 'px');
+        particle.style.setProperty('--x', Math.random() * 100 + '%');
+        particle.style.setProperty('--duration', (13 + Math.random() * 14) + 's');
+        particle.style.setProperty('--delay', (-Math.random() * 24) + 's');
+        particle.style.setProperty('--drift', (-35 + Math.random() * 70) + 'px');
+        particle.style.setProperty('--opacity', (.25 + Math.random() * .4).toFixed(2));
+        starField.appendChild(particle);
+      }
+    }
+
+    // Reveal each invitation card gently as its page enters view.
+    const pages = document.querySelectorAll('.slide-page');
+    if ('IntersectionObserver' in window) {
+      const pageObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('is-visible');
+        });
+      }, { root: document.getElementById('mainScroll'), threshold: 0.45 });
+      pages.forEach((page) => pageObserver.observe(page));
+    } else {
+      pages.forEach((page) => page.classList.add('is-visible'));
+    }
+
+    const audio = document.getElementById('bgMusic');
+    const envelopeIntro = document.getElementById('envelopeIntro');
+    const openEnvelope = document.getElementById('openEnvelope');
+
+    // The envelope tap is the guest's direct interaction: start the recording
+    // immediately, then play the envelope-opening animation and reveal the invite.
+    if (openEnvelope && envelopeIntro) {
+      let invitationOpened = false;
+
+      openEnvelope.addEventListener('click', () => {
+        if (invitationOpened) return;
+        invitationOpened = true;
+
+        // Call play directly inside the click handler to satisfy mobile autoplay rules.
+        if (audio) {
+          audio.play().catch((error) => {
+            console.info('The browser could not start the invitation recording yet.', error);
+          });
+        }
+
+        envelopeIntro.classList.add('opening');
+        openEnvelope.disabled = true;
+
+        window.setTimeout(() => {
+          const mainScroll = document.getElementById('mainScroll');
+          if (mainScroll) {
+            mainScroll.scrollTop = 0;
+            mainScroll.classList.add('invitation-revealed');
+          }
+          envelopeIntro.classList.add('dismissed');
+        }, 1450);
+      });
+    }
+  </script>
 
 </body>
+
 </html>
